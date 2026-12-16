@@ -4,6 +4,8 @@
 Démontrer la faisabilité d'un agent IA capable de diagnostiquer automatiquement des pannes dans un cluster Kubernetes, en utilisant HolmesGPT et un LLM via OpenRouter.
 
 ## Architecture
+<img src="docs/architecture.png" width="700" alt="Architecture">
+
 - Cluster K3s (2 VM) provisionné avec Terraform (libvirt) et configuré avec Ansible
 - Observabilité : Prometheus / Alertmanager / Grafana (Helm)
 - Agent : HolmesGPT, connecté à OpenRouter
@@ -15,18 +17,19 @@ Démontrer la faisabilité d'un agent IA capable de diagnostiquer automatiquemen
 - Sécurité : accès en lecture seule au cluster
 
 ## Structure du dépôt
-[`providers.tf`](terraform/providers.tf)
+
 ```
 k3s-holmes-poc/
 ├── README.md
-├── .gitignore
 │
 ├── terraform/
-│   ├── providers.tf [`providers.tf`](terraform/providers.tf)
+│   ├── providers.tf
 │   ├── variables.tf
 │   ├── main.tf
 │   ├── outputs.tf
 │   ├── cloud-init.yaml
+    ├── terraform.tfvars                # Renseigner la clé publique à injecter dans les VMs
+│   ├── noble-server-cloudimg-amd64.img # Image Ubuntu téléchargée voir readme Terraform
 │   ├── templates/
 │   │   └── inventory.tftpl
 │   └── README.md
@@ -55,7 +58,7 @@ k3s-holmes-poc/
 │   └── broken-apps.yaml       # les 4 pods défectueux
 │
 └── docs/
-    ├── architecture.md
+    ├── architecture.png
     ├── reseau-port-forwarding.md
 ```
 
