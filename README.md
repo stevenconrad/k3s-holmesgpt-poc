@@ -15,7 +15,7 @@ Démontrer la faisabilité d'un agent IA capable de diagnostiquer automatiquemen
 - Sécurité : accès en lecture seule au cluster
 
 ## Structure du dépôt
-
+[`providers.tf`](terraform/providers.tf)
 ```
 k3s-holmes-poc/
 ├── README.md
