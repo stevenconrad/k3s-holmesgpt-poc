@@ -22,7 +22,7 @@ k3s-holmes-poc/
 ├── .gitignore
 │
 ├── terraform/
-│   ├── providers.tf
+│   ├── providers.tf [`providers.tf`](terraform/providers.tf)
 │   ├── variables.tf
 │   ├── main.tf
 │   ├── outputs.tf
