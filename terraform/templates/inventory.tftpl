@@ -1,0 +1,5 @@
+[k3s_server]
+k3s-server ansible_host=${server_ip} ansible_user=k3s
+
+[k3s_agents]
+k3s-worker ansible_host=${worker_ip} ansible_user=k3s

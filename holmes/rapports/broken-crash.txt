@@ -1,0 +1,214 @@
+# broken-crash
+Model 'openrouter/meta/muse-ember-1.1:free' has no entry in litellm's cost map and no input/output_cost_per_token configured. Usage event costs for this model will be 0. Add input_cost_per_token and
+output_cost_per_token to its model_list.yaml entry to enable cost tracking.
+Loaded models: ['openrouter/meta/muse-ember-1.1:free']
+User: pourquoi le pod broken-crash est-il en échec ? donne la cause racine
+Using selected model: openrouter/meta/muse-ember-1.1:free
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free), using default 200000 tokens for max_input_tokens. To
+override, set OVERRIDE_MAX_CONTENT_SIZE environment variable to the correct value for your model.
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free), using 64000 tokens for max_output_tokens. To override,
+set OVERRIDE_MAX_OUTPUT_TOKEN environment variable to the correct value for your model.
+Model: openrouter/meta/muse-ember-1.1:free, 200K context, 64K max response (default, change with --model, for all options see https://holmesgpt.dev/ai-providers)
+Using 30 datasources (toolsets). To refresh: use flag `--refresh-toolsets`
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Pod `broken-crash` en échec — je cherche sa cause racine : localisation, describe, logs et événements.
+Running tool #1 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------+-----------------+
+| ID | Content                                                            | Status          |
++----+--------------------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-crash (namespace, statut, owner)           | [~] in_progress |
+| 2  | Décrire le pod et ses événements (describe, status, containers)    | [ ] pending     |
+| 3  | Récupérer les logs du pod (actuels et précédents si crash)         | [ ] pending     |
+| 4  | Analyser la cause racine (5 whys) et vérifier les ressources liées | [ ] pending     |
+| 5  | Final Review: valider la réponse complète vs question              | [ ] pending     |
++----+--------------------------------------------------------------------+-----------------+
+  Finished #1 in 0.00s, output length: 685 characters (13 lines) - /show 1 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Lazily initializing toolset bash...
+✅ Toolset bash
+Running tool #2 bash: kubectl get pods -A | grep -i broken-crash; echo ---; kubectl get pods -A -o wide | head -n 100
+Executing bash command: kubectl get pods -A | grep -i broken-crash; echo ---; kubectl get pods -A -o wide | head -n 100
+  Finished #2 in 0.59s, output length: 3,989 characters (24 lines) - /show 2 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #3 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------+-----------------+
+| ID | Content                                                            | Status          |
++----+--------------------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-crash (namespace, statut, owner)           | [✓] completed   |
+| 2  | Décrire le pod et ses événements (describe, status, containers)    | [~] in_progress |
+| 3  | Récupérer les logs du pod (actuels et précédents si crash)         | [~] in_progress |
+| 4  | Analyser la cause racine (5 whys) et vérifier les ressources liées | [ ] pending     |
+| 5  | Final Review: valider la réponse complète vs question              | [ ] pending     |
++----+--------------------------------------------------------------------+-----------------+
+  Finished #3 in 0.00s, output length: 685 characters (13 lines) - /show 3 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #4 bash: kubectl describe pod broken-crash -n default; echo ===YAML===; kubectl get pod broken-crash -n default -o yaml
+Executing bash command: kubectl describe pod broken-crash -n default; echo ===YAML===; kubectl get pod broken-crash -n default -o yaml
+Running tool #5 fetch_pod_logs: Fetch Logs (pod=broken-crash, namespace=default)
+Running tool #6 bash: kubectl logs broken-crash -n default --previous --tail=100 2>&1; echo ===CURRENT===; kubectl logs broken-crash -n default --tail=100 2>&1; echo ===EVENTS===; kubectl get events -n
+default --field-sele...
+Executing bash command: kubectl logs broken-crash -n default --previous --tail=100 2>&1; echo ===CURRENT===; kubectl logs broken-crash -n default --tail=100 2>&1; echo ===EVENTS===; kubectl get events -n
+default --field-selector involvedObject.name=broken-crash --sort-by=.lastTimestamp 2>&1 | tail -n 50
+  Finished #5 in 0.39s, output length: 596 characters (20 lines) - /show 5 to view contents
+The AI requested 3 tool call(s).
+  Finished #4 in 0.66s, output length: 6,547 characters (201 lines) - /show 4 to view contents
+  Finished #6 in 0.93s, output length: 624 characters (8 lines) - /show 6 to view contents
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Cause identifiée dans la commande du conteneur — je finalise la vérification avant réponse.
+Running tool #7 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------+-----------------+
+| ID | Content                                                            | Status          |
++----+--------------------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-crash (namespace, statut, owner)           | [✓] completed   |
+| 2  | Décrire le pod et ses événements (describe, status, containers)    | [✓] completed   |
+| 3  | Récupérer les logs du pod (actuels et précédents si crash)         | [✓] completed   |
+| 4  | Analyser la cause racine (5 whys) et vérifier les ressources liées | [~] in_progress |
+| 5  | Final Review: valider la réponse complète vs question              | [ ] pending     |
++----+--------------------------------------------------------------------+-----------------+
+  Finished #7 in 0.00s, output length: 685 characters (13 lines) - /show 7 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #8 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------+-----------------+
+| ID | Content                                                            | Status          |
++----+--------------------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-crash (namespace, statut, owner)           | [✓] completed   |
+| 2  | Décrire le pod et ses événements (describe, status, containers)    | [✓] completed   |
+| 3  | Récupérer les logs du pod (actuels et précédents si crash)         | [✓] completed   |
+| 4  | Analyser la cause racine (5 whys) et vérifier les ressources liées | [✓] completed   |
+| 5  | Final Review: valider la réponse complète vs question              | [~] in_progress |
++----+--------------------------------------------------------------------+-----------------+
+  Finished #8 in 0.00s, output length: 685 characters (13 lines) - /show 8 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #9 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------+---------------+
+| ID | Content                                                            | Status        |
++----+--------------------------------------------------------------------+---------------+
+| 1  | Localiser le pod broken-crash (namespace, statut, owner)           | [✓] completed |
+| 2  | Décrire le pod et ses événements (describe, status, containers)    | [✓] completed |
+| 3  | Récupérer les logs du pod (actuels et précédents si crash)         | [✓] completed |
+| 4  | Analyser la cause racine (5 whys) et vérifier les ressources liées | [✓] completed |
+| 5  | Final Review: valider la réponse complète vs question              | [✓] completed |
++----+--------------------------------------------------------------------+---------------+
+  Finished #9 in 0.00s, output length: 685 characters (13 lines) - /show 9 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Pod : broken-crash / namespace default / nœud k3s-worker
+Statut : CrashLoopBackOff, 0/1 Ready, 214 redémarrages en 2j11h
+
+                                                                                            Cause racine — confirmée
+
+Le conteneur app (busybox:latest) exécute une commande qui termine volontairement en erreur :
+
+
+ command:
+   - sh
+   - -c
+   - echo starting; sleep 2; exit 1
+ restartPolicy: Always
+
+
+Chaîne causale :
+
+ 1 Le conteneur démarre, affiche starting, attend 2 s, puis exit 1.
+ 2 Dernier état : Terminated / Reason: Error / Exit Code: 1, démarré 01:27:10, terminé 01:27:12.
+ 3 restartPolicy: Always → kubelet relance le conteneur avec backoff exponentiel (plafonné à 5 min) → CrashLoopBackOff.
+ 4 Événement : Warning BackOff: Back-off restarting failed container app in pod broken-crash_default(...)
+
+Logs récupérés (dernière heure, actuel + précédent, 2 entrées) :
+
+
+ starting
+
+
+Ce n'est ni un OOMKill (pas de code 137), ni un problème d'image (image pullée avec succès : busybox@sha256:2d0d9169...), ni un probe.
+
+                                                                                                   Correction
+
+Supprimer le exit 1 de la commande — remplacer par le vrai processus applicatif, ou pour un test, un processus longue durée :
+
+
+ command: ["sh", "-c", "echo starting; sleep infinity"]
+
+
+Le pod étant un Pod nu (sans Deployment/owner), il faut le supprimer e

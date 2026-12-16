@@ -1,0 +1,210 @@
+# broken-image
+Model 'openrouter/meta/muse-ember-1.1:free' has no entry in litellm's cost map and no input/output_cost_per_token configured. Usage event costs for this model will be 0.
+Add input_cost_per_token and output_cost_per_token to its model_list.yaml entry to enable cost tracking.
+Loaded models: ['openrouter/meta/muse-ember-1.1:free']
+User: pourquoi le pod broken-image est-il en échec ? donne la cause racine
+Using selected model: openrouter/meta/muse-ember-1.1:free
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free), using default
+200000 tokens for max_input_tokens. To override, set OVERRIDE_MAX_CONTENT_SIZE environment variable to the correct value for your model.
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free), using 64000 tokens
+for max_output_tokens. To override, set OVERRIDE_MAX_OUTPUT_TOKEN environment variable to the correct value for your model.
+Model: openrouter/meta/muse-ember-1.1:free, 200K context, 64K max response (default, change with --model, for all options see https://holmesgpt.dev/ai-providers)
+Using 30 datasources (toolsets). To refresh: use flag `--refresh-toolsets`
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Pod `broken-image` en échec — je cherche sa définition, ses événements et ses logs pour isoler la cause racine.
+Running tool #1 TodoWrite: Update investigation tasks
+Task List:
++----+----------------------------------------------------------+-----------------+
+| ID | Content                                                  | Status          |
++----+----------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-image (namespace, statut, owner) | [~] in_progress |
+| 2  | Décrire le pod et récupérer événements                   | [ ] pending     |
+| 3  | Récupérer logs du pod/conteneur                          | [ ] pending     |
+| 4  | Vérifier image, deployment/replicaset associé            | [ ] pending     |
+| 5  | Final review: valider cause racine                       | [ ] pending     |
++----+----------------------------------------------------------+-----------------+
+  Finished #1 in 0.00s, output length: 593 characters (13 lines) - /show 1 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Lazily initializing toolset bash...
+✅ Toolset bash
+Running tool #2 bash: kubectl get pods -A | grep -i broken-image; echo ---; kubectl get pods -A -o wide | head -n 100
+Executing bash command: kubectl get pods -A | grep -i broken-image; echo ---; kubectl get pods -A -o wide | head -n 100
+  Finished #2 in 0.62s, output length: 3,989 characters (24 lines) - /show 2 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #3 TodoWrite: Update investigation tasks
+Task List:
++----+----------------------------------------------------------+-----------------+
+| ID | Content                                                  | Status          |
++----+----------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-image (namespace, statut, owner) | [✓] completed   |
+| 2  | Décrire le pod et récupérer événements                   | [~] in_progress |
+| 3  | Récupérer logs du pod/conteneur                          | [~] in_progress |
+| 4  | Vérifier image, deployment/replicaset associé            | [ ] pending     |
+| 5  | Final review: valider cause racine                       | [ ] pending     |
++----+----------------------------------------------------------+-----------------+
+  Finished #3 in 0.00s, output length: 593 characters (13 lines) - /show 3 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #4 bash: kubectl describe pod broken-image -n default; echo ===EVENTS===; kubectl get events -n default --field-selector involvedObject.name=broken-image
+--sort-by=.lastTimestamp; echo ===POD_YAML===; kubectl ...
+Executing bash command: kubectl describe pod broken-image -n default; echo ===EVENTS===; kubectl get events -n default --field-selector involvedObject.name=broken-image
+--sort-by=.lastTimestamp; echo ===POD_YAML===; kubectl get pod broken-image -n default -o yaml
+  Finished #4 in 0.82s, output length: 6,179 characters (181 lines) - /show 4 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #5 bash: kubectl logs broken-image -n default --tail=50 2>&1; echo ===OWNER===; kubectl get pod broken-image -n default -o
+jsonpath='{.metadata.ownerReferences}'; echo; kubectl get deploy,rs -n default 2>&1 | ...
+Executing bash command: kubectl logs broken-image -n default --tail=50 2>&1; echo ===OWNER===; kubectl get pod broken-image -n default -o
+jsonpath='{.metadata.ownerReferences}'; echo; kubectl get deploy,rs -n default 2>&1 | head -n 50
+  Finished #5 in 20.58s, output length: 388 characters (5 lines) - /show 5 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #6 TodoWrite: Update investigation tasks
+Task List:
++----+----------------------------------------------------------+-----------------+
+| ID | Content                                                  | Status          |
++----+----------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-image (namespace, statut, owner) | [✓] completed   |
+| 2  | Décrire le pod et récupérer événements                   | [✓] completed   |
+| 3  | Récupérer logs du pod/conteneur                          | [✓] completed   |
+| 4  | Vérifier image, deployment/replicaset associé            | [~] in_progress |
+| 5  | Final review: valider cause racine                       | [ ] pending     |
++----+----------------------------------------------------------+-----------------+
+  Finished #6 in 0.00s, output length: 593 characters (13 lines) - /show 6 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #7 TodoWrite: Update investigation tasks
+Task List:
++----+----------------------------------------------------------+-----------------+
+| ID | Content                                                  | Status          |
++----+----------------------------------------------------------+-----------------+
+| 1  | Localiser le pod broken-image (namespace, statut, owner) | [✓] completed   |
+| 2  | Décrire le pod et récupérer événements                   | [✓] completed   |
+| 3  | Récupérer logs du pod/conteneur                          | [✓] completed   |
+| 4  | Vérifier image, deployment/replicaset associé            | [✓] completed   |
+| 5  | Final review: valider cause racine                       | [~] in_progress |
++----+----------------------------------------------------------+-----------------+
+  Finished #7 in 0.00s, output length: 593 characters (13 lines) - /show 7 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #8 TodoWrite: Update investigation tasks
+Task List:
++----+----------------------------------------------------------+---------------+
+| ID | Content                                                  | Status        |
++----+----------------------------------------------------------+---------------+
+| 1  | Localiser le pod broken-image (namespace, statut, owner) | [✓] completed |
+| 2  | Décrire le pod et récupérer événements                   | [✓] completed |
+| 3  | Récupérer logs du pod/conteneur                          | [✓] completed |
+| 4  | Vérifier image, deployment/replicaset associé            | [✓] completed |
+| 5  | Final review: valider cause racine                       | [✓] completed |
++----+----------------------------------------------------------+---------------+
+  Finished #8 in 0.00s, output length: 593 characters (13 lines) - /show 8 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Cause racine confirmée : image inexistante
+
+Pod default/broken-image (standalone, aucun owner/Deployment) :
+
+ • Statut : 0/1 ImagePullBackOff, Pending, nœud k3s-server, âge 2d11h
+ • Conteneur app : Image: nginx:version-inexistante, imagePullPolicy: IfNotPresent
+ • État : Waiting / ImagePullBackOff, restartCount: 0, jamais démarré → aucun log applicatif possible (container "app" is waiting to start: trying and failing to pull
+   image)
+
+Événement kubelet (×10332 sur 2d11h) :
+
+
+ Back-off pulling image "nginx:version-inexistante"
+ ErrImagePull: rpc error: code = NotFound desc = failed to pull and unpack image
+ "docker.io/library/nginx:version-inexistante": failed to resolve reference
+ "docker.io/library/nginx:version-inexistante": docker.io/library/nginx:version-inexistante: not found
+
+
+Le tag version-inexistante n'existe pas dans Docker Hub (docker.io/library/nginx). Le kubelet retente indéfiniment le pull avec backoff.
+
+Correction : recréer le pod avec un tag valide, ex. nginx:latest ou nginx:1.27 (un pod est immuable pour spec.containers[].image) :
+
+
+ kubectl delete pod broken-image -n default
+ kubectl run broken-image -n default --image=nginx:latest

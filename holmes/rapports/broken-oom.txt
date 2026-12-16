@@ -1,0 +1,304 @@
+# broken-oom
+Model 'openrouter/meta/muse-ember-1.1:free' has no entry in litellm's cost map and no input/output_cost_per_token configured. Usage event costs for this model will be 0.
+Add input_cost_per_token and output_cost_per_token to its model_list.yaml entry to enable cost tracking.
+Loaded models: ['openrouter/meta/muse-ember-1.1:free']
+User: pourquoi le pod broken-oom est-il en échec ? donne la cause racine
+Using selected model: openrouter/meta/muse-ember-1.1:free
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free), using default
+200000 tokens for max_input_tokens. To override, set OVERRIDE_MAX_CONTENT_SIZE environment variable to the correct value for your model.
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free), using 64000 tokens
+for max_output_tokens. To override, set OVERRIDE_MAX_OUTPUT_TOKEN environment variable to the correct value for your model.
+Model: openrouter/meta/muse-ember-1.1:free, 200K context, 64K max response (default, change with --model, for all options see https://holmesgpt.dev/ai-providers)
+Using 30 datasources (toolsets). To refresh: use flag `--refresh-toolsets`
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Pod `broken-oom` en échec — je cherche sa cause racine (OOMKill probable, à confirmer).
+Running tool #1 TodoWrite: Update investigation tasks
+Task List:
++----+-------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                 | Status          |
++----+-------------------------------------------------------------------------+-----------------+
+| 1  | Find pod broken-oom: namespace, status, owner, restart count            | [~] in_progress |
+| 2  | Describe pod and events: termination reason, OOMKill evidence           | [ ] pending     |
+| 3  | Fetch pod logs (current and previous) for memory errors                 | [ ] pending     |
+| 4  | Check resource limits/requests and deployment spec causing memory issue | [ ] pending     |
+| 5  | Final review: verify root cause chain with five whys                    | [ ] pending     |
++----+-------------------------------------------------------------------------+-----------------+
+  Finished #1 in 0.00s, output length: 688 characters (13 lines) - /show 1 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Lazily initializing toolset bash...
+✅ Toolset bash
+Running tool #2 bash: kubectl get pods -A | grep -i broken-oom; echo ---; kubectl get pods -A -o wide | head -n 100
+Executing bash command: kubectl get pods -A | grep -i broken-oom; echo ---; kubectl get pods -A -o wide | head -n 100
+  Finished #2 in 31.77s, output length: 227 characters (4 lines) - /show 2 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Connexion API timeout — je réessaie via requête paginée.
+Lazily initializing toolset kubernetes/core...
+✅ Toolset kubernetes/core
+Running tool #3 kubernetes_tabular_query: filter: kubectl get pods
+columns=''NAME:.metadata.name,NAMESPACE:.metadata.namespace,STATUS:.status.phase,RESTARTS:.status.containerStatuses[0].restartCount,NODE:.spec.nodeName''
+filter=broken-oom
+  Finished #3 in 10.27s, output length: 128 characters (6 lines) - /show 3 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #4 bash: kubectl cluster-info; kubectl version; kubectl get pods -A --request-timeout=10s 2>&1 | head -n 50
+Executing bash command: kubectl cluster-info; kubectl version; kubectl get pods -A --request-timeout=10s 2>&1 | head -n 50
+  Finished #4 in 34.95s, output length: 423 characters (7 lines) - /show 4 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #5 bash: kubectl config view; echo ---; cat ~/.kube/config 2>/dev/null | head -n 100; echo ---; env | grep -i kube; ls -la /tmp/.holmes 2>/dev/null; cat
+/tmp/.holmes 2>/dev/null | head -c 2000
+  Tool 'bash' requires approval: Command requires approval. Segment(s) not in allow list: 'cat ~/.kube/config 2>/dev/null', 'env', 'ls -la /tmp/.holmes 2>/dev/null'
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #6 bash: kubectl config view
+Executing bash command: kubectl config view
+  Finished #6 in 0.24s, output length: 368 characters (19 lines) - /show 6 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #7 bash: kubectl get pods -A --request-timeout=15s 2>&1 | head -n 100
+Executing bash command: kubectl get pods -A --request-timeout=15s 2>&1 | head -n 100
+  Finished #7 in 0.82s, output length: 2,613 characters (22 lines) - /show 7 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Trouvé : `default/broken-oom` — `CrashLoopBackOff`, 216 redémarrages, 2j11h. Je vérifie la raison de terminaison et les logs.
+Running tool #8 TodoWrite: Update investigation tasks
+Task List:
++----+-------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                 | Status          |
++----+-------------------------------------------------------------------------+-----------------+
+| 1  | Find pod broken-oom: namespace, status, owner, restart count            | [✓] completed   |
+| 2  | Describe pod and events: termination reason, OOMKill evidence           | [~] in_progress |
+| 3  | Fetch pod logs (current and previous) for memory errors                 | [~] in_progress |
+| 4  | Check resource limits/requests and deployment spec causing memory issue | [~] in_progress |
+| 5  | Final review: verify root cause chain with five whys                    | [ ] pending     |
++----+-------------------------------------------------------------------------+-----------------+
+  Finished #8 in 0.00s, output length: 688 characters (13 lines) - /show 8 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #9 bash: kubectl describe pod broken-oom -n default --request-timeout=15s
+Executing bash command: kubectl describe pod broken-oom -n default --request-timeout=15s
+Running tool #10 bash: kubectl get pod broken-oom -n default -o jsonpath='{.status.containerStatuses[*].lastState.terminated.reason}
+{.status.containerStatuses[*].lastState.terminated.exitCode} {.status.containerStatuses[*]...
+Executing bash command: kubectl get pod broken-oom -n default -o jsonpath='{.status.containerStatuses[*].lastState.terminated.reason}
+{.status.containerStatuses[*].lastState.terminated.exitCode} {.status.containerStatuses[*].lastState.terminated.message}'; echo; kubectl get pod broken-oom -n default -o
+jsonpath='{.spec.containers[*].resources}'; echo; kubectl get pod broken-oom -n default -o jsonpath='{.spec.containers[*].image} {.spec.containers[*].command}
+{.spec.containers[*].args}'; echo; kubectl get pod broken-oom -n default -o jsonpath='{.metadata.ownerReferences}'
+Running tool #11 bash: kubectl logs broken-oom -n default --previous --tail=100 --request-timeout=15s 2>&1; echo ===CURRENT===; kubectl logs broken-oom -n default
+--tail=100 --request-timeout=15s 2>&1
+Executing bash command: kubectl logs broken-oom -n default --previous --tail=100 --request-timeout=15s 2>&1; echo ===CURRENT===; kubectl logs broken-oom -n default
+--tail=100 --request-timeout=15s 2>&1
+  Finished #9 in 0.32s, output length: 2,828 characters (71 lines) - /show 9 to view contents
+The AI requested 3 tool call(s).
+  Finished #11 in 0.65s, output length: 367 characters (3 lines) - /show 11 to view contents
+  Finished #10 in 1.08s, output length: 699 characters (4 lines) - /show 10 to view contents
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI reasoning:
+
+Diagnosing OOMKilled CrashLoopBackOff by matching 256M memory allocation to 64Mi limit.
+
+AI: Cause confirmée dans `describe` : `OOMKilled`, exit 137, limite 64Mi vs allocation 256M. Je récupère les logs applicatifs pour compléter la preuve.
+Running tool #12 TodoWrite: Update investigation tasks
+Task List:
++----+-------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                 | Status          |
++----+-------------------------------------------------------------------------+-----------------+
+| 1  | Find pod broken-oom: namespace, status, owner, restart count            | [✓] completed   |
+| 2  | Describe pod and events: termination reason, OOMKill evidence           | [✓] completed   |
+| 3  | Fetch pod logs (current and previous) for memory errors                 | [~] in_progress |
+| 4  | Check resource limits/requests and deployment spec causing memory issue | [✓] completed   |
+| 5  | Final review: verify root cause chain with five whys                    | [ ] pending     |
++----+-------------------------------------------------------------------------+-----------------+
+  Finished #12 in 0.00s, output length: 688 characters (13 lines) - /show 12 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #13 fetch_pod_logs: Fetch Logs (pod=broken-oom, namespace=default)
+  Finished #13 in 0.33s, output length: 753 characters (20 lines) - /show 13 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #14 TodoWrite: Update investigation tasks
+Task List:
++----+-------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                 | Status          |
++----+-------------------------------------------------------------------------+-----------------+
+| 1  | Find pod broken-oom: namespace, status, owner, restart count            | [✓] completed   |
+| 2  | Describe pod and events: termination reason, OOMKill evidence           | [✓] completed   |
+| 3  | Fetch pod logs (current and previous) for memory errors                 | [✓] completed   |
+| 4  | Check resource limits/requests and deployment spec causing memory issue | [✓] completed   |
+| 5  | Final review: verify root cause chain with five whys                    | [~] in_progress |
++----+-------------------------------------------------------------------------+-----------------+
+  Finished #14 in 0.00s, output length: 688 characters (13 lines) - /show 14 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #15 TodoWrite: Update investigation tasks
+Task List:
++----+-------------------------------------------------------------------------+---------------+
+| ID | Content                                                                 | Status        |
++----+-------------------------------------------------------------------------+---------------+
+| 1  | Find pod broken-oom: namespace, status, owner, restart count            | [✓] completed |
+| 2  | Describe pod and events: termination reason, OOMKill evidence           | [✓] completed |
+| 3  | Fetch pod logs (current and previous) for memory errors                 | [✓] completed |
+| 4  | Check resource limits/requests and deployment spec causing memory issue | [✓] completed |
+| 5  | Final review: verify root cause chain with five whys                    | [✓] completed |
++----+-------------------------------------------------------------------------+---------------+
+  Finished #15 in 0.00s, output length: 688 characters (13 lines) - /show 15 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Cause racine : OOMKill par dépassement de la limite mémoire — allocation 256M > limite 64Mi.                                                                          
+
+Pod default/broken-oom :
+
+ • Statut : CrashLoopBackOff, 216-217 redémarrages, âge 2d11h, nœud k3s-server/192.168.123.166
+ • Conteneur app, image polinux/stress
+ • Commande : stress --vm 1 --vm-bytes 256M --vm-hang 1
+ • Ressources : limits.memory: 64Mi, requests.memory: 64Mi
+ • Terminaison (actuelle et précédente) :
+
+    Reason: OOMKilled
+    Exit Code: 137
+    Started: 01:26:48  Finished: 01:26:49
+
+   Exit 137 = 128+9 (SIGKILL par le cgroup OOM killer), ~1s après démarrage.
+ • Événement : Warning BackOff x944 — Back-off restarting failed container app
+
+Logs récupérés (dernière heure, 2 entrées ; logs --previous indisponibles via containerd) :
+
+
+ stress: info: [1] dispatching hogs: 0 cpu, 0 io, 1 vm, 0 hdd
+
+
+puis kill avant toute autre sortie.
+
+Chaîne (5 whys) : CrashLoopBackOff → redémarrages répétés → conteneur tué en ~1s → OOMKilled/137 → stress alloue 256M alors que le cgroup est plafonné à 64Mi → mismatch
+intentionnel dans la spec du pod (pod autonome, aucun owner).
+
+Correctif — aligner les deux valeurs, ex. recréer le pod avec :
+
+ • limits.memory: 512Mi (garder --vm-bytes 256M), ou
+ • --vm-bytes 32M (garder 64Mi)

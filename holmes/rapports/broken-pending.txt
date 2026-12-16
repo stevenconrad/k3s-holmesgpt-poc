@@ -1,0 +1,215 @@
+ # broken-pending
+Model 'openrouter/meta/muse-ember-1.1:free' has no entry in litellm's cost map and no input/output_cost_per_token configured. Usage event costs for this
+model will be 0. Add input_cost_per_token and output_cost_per_token to its model_list.yaml entry to enable cost tracking.
+Loaded models: ['openrouter/meta/muse-ember-1.1:free']
+User: pourquoi le pod broken-pending est-il en échec ? donne la cause racine
+Using selected model: openrouter/meta/muse-ember-1.1:free
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free),
+using default 200000 tokens for max_input_tokens. To override, set OVERRIDE_MAX_CONTENT_SIZE environment variable to the correct value for your model.
+Couldn't find model openrouter/meta/muse-ember-1.1:free in litellm's model list (tried: openrouter/meta/muse-ember-1.1:free, meta/muse-ember-1.1:free),
+using 64000 tokens for max_output_tokens. To override, set OVERRIDE_MAX_OUTPUT_TOKEN environment variable to the correct value for your model.
+Model: openrouter/meta/muse-ember-1.1:free, 200K context, 64K max response (default, change with --model, for all options see
+https://holmesgpt.dev/ai-providers)
+Using 30 datasources (toolsets). To refresh: use flag `--refresh-toolsets`
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Pod `broken-pending` en échec — je cherche la cause racine (scheduling, ressources, volumes).
+Running tool #1 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                                    | Status          |
++----+--------------------------------------------------------------------------------------------+-----------------+
+| 1  | Localiser pod broken-pending (namespace, statut, owner)                                    | [~] in_progress |
+| 2  | Décrire pod et événements pour raison Pending/échec                                        | [ ] pending     |
+| 3  | Vérifier contraintes scheduling: nodeSelector/affinity/tolerations, ressources, PVC, image | [ ] pending     |
+| 4  | Vérifier nœuds: labels, taints, capacité/disponibilité                                     | [ ] pending     |
+| 5  | Final review: valider cause racine vs preuves                                              | [ ] pending     |
++----+--------------------------------------------------------------------------------------------+-----------------+
+  Finished #1 in 0.00s, output length: 684 characters (13 lines) - /show 1 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Lazily initializing toolset bash...
+✅ Toolset bash
+Running tool #2 bash: kubectl get pods -A | grep -i broken-pending; echo ---; kubectl get pods -A --field-selector=status.phase=Pending
+Executing bash command: kubectl get pods -A | grep -i broken-pending; echo ---; kubectl get pods -A --field-selector=status.phase=Pending
+  Finished #2 in 0.67s, output length: 456 characters (6 lines) - /show 2 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #3 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                                    | Status          |
++----+--------------------------------------------------------------------------------------------+-----------------+
+| 1  | Localiser pod broken-pending (namespace, statut, owner)                                    | [✓] completed   |
+| 2  | Décrire pod et événements pour raison Pending/échec                                        | [~] in_progress |
+| 3  | Vérifier contraintes scheduling: nodeSelector/affinity/tolerations, ressources, PVC, image | [ ] pending     |
+| 4  | Vérifier nœuds: labels, taints, capacité/disponibilité                                     | [ ] pending     |
+| 5  | Final review: valider cause racine vs preuves                                              | [ ] pending     |
++----+--------------------------------------------------------------------------------------------+-----------------+
+  Finished #3 in 0.00s, output length: 684 characters (13 lines) - /show 3 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #4 bash: kubectl describe pod broken-pending -n default; echo ===EVENTS===; kubectl get events -n default --field-selector
+involvedObject.name=broken-pending --sort-by=.lastTimestamp
+Executing bash command: kubectl describe pod broken-pending -n default; echo ===EVENTS===; kubectl get events -n default --field-selector
+involvedObject.name=broken-pending --sort-by=.lastTimestamp
+  Finished #4 in 0.64s, output length: 1,895 characters (42 lines) - /show 4 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Événement `FailedScheduling: Insufficient cpu` — demande `cpu: 10`. Je vérifie capacité/allocation des 2 nœuds pour confirmer.
+Running tool #5 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                                    | Status          |
++----+--------------------------------------------------------------------------------------------+-----------------+
+| 1  | Localiser pod broken-pending (namespace, statut, owner)                                    | [✓] completed   |
+| 2  | Décrire pod et événements pour raison Pending/échec                                        | [✓] completed   |
+| 3  | Vérifier contraintes scheduling: nodeSelector/affinity/tolerations, ressources, PVC, image | [~] in_progress |
+| 4  | Vérifier nœuds: labels, taints, capacité/disponibilité                                     | [~] in_progress |
+| 5  | Final review: valider cause racine vs preuves                                              | [ ] pending     |
++----+--------------------------------------------------------------------------------------------+-----------------+
+  Finished #5 in 0.00s, output length: 684 characters (13 lines) - /show 5 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #6 bash: kubectl get pod broken-pending -n default -o json | jq
+'{spec:{containers:[.spec.containers[]|{name,image,resources}],nodeSelector:.spec.nodeSelector,affinity:.spec.affinity,tolerations:.spec.tolerati...
+Executing bash command: kubectl get pod broken-pending -n default -o json | jq
+'{spec:{containers:[.spec.containers[]|{name,image,resources}],nodeSelector:.spec.nodeSelector,affinity:.spec.affinity,tolerations:.spec.tolerations},status
+:.status}'
+kubectl get nodes -o wide; echo ===; kubectl describe nodes | grep -E 'Name:|Capacity:|Allocatable:|Allocated resources|cpu|memory|Taints:|Unschedulable:' |
+head -n 120
+Lazily initializing toolset kubernetes/live-metrics...
+✅ Toolset kubernetes/live-metrics
+Running tool #7 kubectl_top_nodes: kubectl top nodes
+  Finished #7 in 0.32s, output length: 182 characters (3 lines) - /show 7 to view contents
+The AI requested 2 tool call(s).
+  Finished #6 in 1.00s, output length: 2,942 characters (78 lines) - /show 6 to view contents
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #8 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------------------------------+-----------------+
+| ID | Content                                                                                    | Status          |
++----+--------------------------------------------------------------------------------------------+-----------------+
+| 1  | Localiser pod broken-pending (namespace, statut, owner)                                    | [✓] completed   |
+| 2  | Décrire pod et événements pour raison Pending/échec                                        | [✓] completed   |
+| 3  | Vérifier contraintes scheduling: nodeSelector/affinity/tolerations, ressources, PVC, image | [✓] completed   |
+| 4  | Vérifier nœuds: labels, taints, capacité/disponibilité                                     | [✓] completed   |
+| 5  | Final review: valider cause racine vs preuves                                              | [~] in_progress |
++----+--------------------------------------------------------------------------------------------+-----------------+
+  Finished #8 in 0.00s, output length: 684 characters (13 lines) - /show 8 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+Running tool #9 TodoWrite: Update investigation tasks
+Task List:
++----+--------------------------------------------------------------------------------------------+---------------+
+| ID | Content                                                                                    | Status        |
++----+--------------------------------------------------------------------------------------------+---------------+
+| 1  | Localiser pod broken-pending (namespace, statut, owner)                                    | [✓] completed |
+| 2  | Décrire pod et événements pour raison Pending/échec                                        | [✓] completed |
+| 3  | Vérifier contraintes scheduling: nodeSelector/affinity/tolerations, ressources, PVC, image | [✓] completed |
+| 4  | Vérifier nœuds: labels, taints, capacité/disponibilité                                     | [✓] completed |
+| 5  | Final review: valider cause racine vs preuves                                              | [✓] completed |
++----+--------------------------------------------------------------------------------------------+---------------+
+  Finished #9 in 0.00s, output length: 684 characters (13 lines) - /show 9 to view contents
+The AI requested 1 tool call(s).
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+
+Provider List: https://docs.litellm.ai/docs/providers
+
+AI: Cause racine : demande CPU impossible à satisfaire — Insufficient cpu                                                                                   
+
+Pod default/broken-pending : Pending 0/1, Node: <none>, PodScheduled=False, âgé de 2d11h. Jamais schedulé, donc aucun log conteneur.
+
+Événement scheduler (x329 sur 27h) :
+
+
+ Warning FailedScheduling default-scheduler
+ 0/2 nodes are available: 2 Insufficient cpu.
+ preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+
+
+Preuves :
+
+ • Spec conteneur app (nginx:latest) : resources.requests.cpu: "10" → 10 cœurs
+ • Nœuds Ready, sans taints, schedulables :
+    • k3s-server : allocatable cpu: 2, alloué 300m
+    • k3s-worker : allocatable cpu: 2, alloué 100m
+ • Aucun nodeSelector/affinity restrictif, aucun PVC : seul le CPU bloque. Même un nœud vide (2 cœurs) ne peut pas accueillir une demande de 10 cœurs.
+
+Correctif : réduire la demande à une valeur réaliste (ex. cpu: 100m–500m) et recréer le pod/déploiement, ou ajouter un nœud ≥10 cœurs.
