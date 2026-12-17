@@ -18,7 +18,7 @@ export DISABLE_PROMETHEUS_TOOLSET=true
 ```
 
 ## Diagnostic manuel
-
+```
 holmes ask "pourquoi le pod broken-image est-il en échec ?"   
 --model="openrouter/meta/muse-ember-1.1:free" --no-interactive
 
@@ -30,9 +30,9 @@ holmes ask "pourquoi le pod broken-pending est-il en échec ?"
 
 holmes ask "pourquoi le pod broken-oom est-il en échec ?"   
 --model="openrouter/meta/muse-ember-1.1:free" --no-interactive
-
+```
 ## Investigation Alertmanager
-
+```
 kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-alertmanager 9093:9093 \&
 holmes investigate alertmanager --alertmanager-url http://localhost:9093
-
+```
