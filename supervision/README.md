@@ -5,15 +5,10 @@ Ce dossier documente le déploiement de la stack d'observabilité sur le cluster
 ## Prérequis
 
 | Élément | Détail |
-
 |---|---|
-
 | Helm | Version 3.x |
-
 | Cluster | K3s opérationnel (serveur + worker) |
-
 | Namespace | `monitoring` (créé à l'installation) |
-
 | Accès | `kubectl` configuré vers le cluster |
 
 ## Installation
