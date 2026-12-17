@@ -4,7 +4,7 @@
 Démontrer la faisabilité d'un agent IA capable de diagnostiquer automatiquement des pannes dans un cluster Kubernetes, en utilisant HolmesGPT et un LLM via OpenRouter.
 
 ## Architecture
-<img src="docs/architecture.png" width="700" alt="Architecture">
+<img src="docs/architecture.png" width="500" alt="Architecture">
 
 - Cluster K3s (2 VM) provisionné avec Terraform (libvirt) et configuré avec Ansible
 - Observabilité : Prometheus / Alertmanager / Grafana (Helm)
