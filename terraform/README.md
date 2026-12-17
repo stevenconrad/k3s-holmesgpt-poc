@@ -32,6 +32,6 @@ Soit renseigner la clé dans un fichier terraform.tfvars avec le contenu
 ```
 ssh_public_key = "ssh-ed25519 AAAA... votre_clé"
 ```
-## Fin de configuration
-<img src="docs/captures/terraform.png" width="700" alt="Ressources créées">
-<img src="docs/captures/cluster.png" width="700" alt="Cluster">
+## Fin de configuration 
+<img src="../docs/captures/terraform.png" width="700" alt="Ressources créées">
+<img src="../docs/captures/cluster.png" width="700" alt="Cluster">
