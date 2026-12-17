@@ -28,7 +28,7 @@ k3s-holmes-poc/
 │   ├── main.tf
 │   ├── outputs.tf
 │   ├── cloud-init.yaml
-│    ├── terraform.tfvars                # Renseigner la clé publique à injecter dans les VMs
+│   ├── terraform.tfvars                # Renseigner la clé publique à injecter dans les VMs
 │   ├── noble-server-cloudimg-amd64.img # Image Ubuntu téléchargée voir readme Terraform
 │   ├── templates/
 │   │   └── inventory.tftpl
